@@ -372,24 +372,28 @@ h3 {
     padding: 0.45rem 0;
 }
 
-.webcam-highlight {
+.release-highlight {
     border-left: 3px solid var(--accent);
     margin: 0 auto 3rem;
     max-width: calc(var(--content-width) - 3rem);
     padding: 1.5rem;
 }
 
-.webcam-highlight h2 {
+.release-highlight h2 {
     margin-bottom: 1rem;
 }
 
-.webcam-highlight > p:not(.eyebrow) {
+.release-highlight > a + h3 {
+    margin-top: 1.75rem;
+}
+
+.release-highlight > p {
     color: var(--muted);
     max-width: 65ch;
 }
 
-.webcam-highlight .btn {
-    margin-top: 1.25rem;
+.release-highlight .btn {
+    margin-top: 0.75rem;
     min-height: 44px;
 }
 

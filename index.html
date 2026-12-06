@@ -64,11 +64,14 @@
             </div>
         </section>
 
-        <aside class="webcam-highlight" aria-labelledby="webcam-highlight-title">
-            <p class="eyebrow">Fedora 45 · Hardware update</p>
-            <h2 id="webcam-highlight-title">IPU6 webcam missing after upgrading?</h2>
-            <p>An opt-in workaround targets affected Intel IPU6 laptops with an HM1092 IR sensor, including the Dell XPS 14 9440. New OV02C10 colour tuning and optional CPU image processing also address washed-out colours and purple-line artefacts.</p>
-            <a href="#ipu6-webcam" class="btn btn-secondary">View webcam setup instructions →</a>
+        <aside id="whats-new" class="release-highlight" aria-labelledby="whats-new-title">
+            <h2 id="whats-new-title">What’s new</h2>
+            <h3>Fortnite on Linux (beta)</h3>
+            <p>KompassOS includes guided setup for Epic’s Fortnite Linux beta on HWE and HWE NVIDIA. KompassOS inherits Universal Blue’s Secure Boot signing through Aurora, and <a href="https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2">Epic recognises Universal Blue’s signing key</a> for Easy Anti-Cheat. Run <code>ujust fortnite-check</code> to check your system, then <code>ujust fortnite-setup</code> to get started. We played multiple full online matches on HWE NVIDIA with Easy Anti-Cheat (EAC) active. The Surface image isn’t supported, and setup may affect the optional webcam workaround.</p>
+            <a href="https://github.com/L0g0ff/KompassOS/issues/122#issuecomment-7456050327" class="btn btn-secondary">Read the Fortnite test notes →</a>
+            <h3>CPU slowing down while plugged in?</h3>
+            <p>On some laptops, thermald’s adaptive mode can limit CPU performance under load even when plugged in. Use <code>ujust configure-thermald</code> to check the power limit and choose an opt-in workaround. The default stays unchanged unless you opt in, and the laptop can run hotter and louder when the workaround is enabled.</p>
+            <a href="https://github.com/L0g0ff/KompassOS/pull/126" class="btn btn-secondary">Read the thermald notes →</a>
         </aside>
 
         <section id="features" class="features">
