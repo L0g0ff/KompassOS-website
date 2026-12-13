@@ -67,7 +67,7 @@
         <aside id="whats-new" class="release-highlight" aria-labelledby="whats-new-title">
             <h2 id="whats-new-title">What’s new</h2>
             <h3>Fortnite on Linux (beta)</h3>
-            <p>KompassOS includes guided setup for Epic’s Fortnite Linux beta on HWE and HWE NVIDIA. KompassOS inherits Universal Blue’s Secure Boot signing through Aurora, and <a href="https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2">Epic recognises Universal Blue’s signing key</a> for Easy Anti-Cheat. Run <code>ujust fortnite-check</code> to check your system, then <code>ujust fortnite-setup</code> to get started. We played multiple full online matches on HWE NVIDIA with Easy Anti-Cheat (EAC) active. The Surface image isn’t supported, and setup may affect the optional webcam workaround.</p>
+            <p>KompassOS includes guided setup for Epic’s Fortnite Linux beta on HWE and HWE NVIDIA. KompassOS inherits Universal Blue’s Secure Boot signing through Aurora, and <a href="https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2">Epic recognises Universal Blue’s signing key</a> for Easy Anti-Cheat. Run <code>ujust fortnite-check</code> to check your system, then <code>ujust fortnite-setup</code> to get started. We played multiple full online matches on HWE NVIDIA with Easy Anti-Cheat (EAC) active. The Surface image isn’t supported.</p>
             <a href="https://github.com/L0g0ff/KompassOS/issues/122#issuecomment-7456050327" class="btn btn-secondary">Read the Fortnite test notes →</a>
             <h3>CPU slowing down while plugged in?</h3>
             <p>On some laptops, thermald’s adaptive mode can limit CPU performance under load even when plugged in. Use <code>ujust configure-thermald</code> to check the power limit and choose an opt-in workaround. The default stays unchanged unless you opt in, and the laptop can run hotter and louder when the workaround is enabled.</p>
@@ -205,15 +205,13 @@
                     <div id="ipu6-webcam" class="hardware-card">
                         <h3>Intel IPU6 Camera (Dell)</h3>
                         <p>FOSS libcamera support via WirePlumber for compatible Dell XPS, Latitude and Precision cameras. USB webcams remain functional.</p>
-                        <p><strong>Before starting:</strong> update to a KompassOS image containing the fix and reboot. The commands below must be available in your installed image.</p>
+                        <p>Current HWE and HWE NVIDIA builds include the upstream fix for the Fedora 45 camera regression. If you’re on an older build, update and reboot first. No separate kernel module or Secure Boot key is needed for the webcam.</p>
                         <ol>
-                            <li>Run <code>ujust enable-webcam</code> and follow its browser or Teams for Linux instructions. Optional CPU processing avoids purple-line artefacts at the cost of extra CPU use.</li>
-                            <li>If the camera disappeared on Fedora 45 and your laptop has an HM1092 IR sensor, run <code>ujust enable-webcam-hm1092-fix</code>. This is an additional workaround, not a requirement for every IPU6 camera.</li>
-                            <li>With Secure Boot enabled, follow the command's instructions to enrol the separate <strong>KompassOS MOK key</strong>. Choose a one-time password and use it in MOK Manager at the next boot; this is not the Universal Blue installation password.</li>
-                            <li>Reboot after enabling the HM1092 workaround, then run <code>ujust check-webcam</code> to inspect camera detection and configuration.</li>
+                            <li>Run <code>ujust enable-webcam</code> and follow its browser or Teams for Linux instructions. Leave CPU image processing off unless you see a purple line; it uses more CPU while the camera is on.</li>
+                            <li>Run <code>ujust check-webcam</code> to check camera detection and configuration.</li>
                         </ol>
-                        <p>OV02C10 tuning improves colour and contrast. Hardware and application support vary; the workaround does not enable the Windows Hello IR camera.</p>
-                        <p><strong>Undo:</strong> <code>ujust disable-webcam-hm1092-fix</code> and reboot to restore the stock module. <code>ujust disable-webcam</code> separately removes the libcamera configuration; revert browser settings manually.</p>
+                        <p>OV02C10 tuning improves colour and contrast. Hardware and application support vary; this setup does not enable the Windows Hello IR camera.</p>
+                        <p><strong>Undo:</strong> <code>ujust disable-webcam</code> removes the libcamera configuration. Revert browser settings manually.</p>
                     </div>
 
                     <div class="hardware-card">
@@ -236,7 +234,7 @@
 
                         <a href="https://github.com/linux-surface/linux-surface" target="_blank" rel="noopener">Linux Surface Project</a>
                         <a href="https://github.com/linux-surface/linux-surface/wiki/Supported-Devices-and-Features#feature-matrix" target="_blank" rel="noopener">Surface Feature Matrix</a>
-                        <a href="https://github.com/L0g0ff/KompassOS/issues/117" target="_blank" rel="noopener">Fedora 45 IPU6 Webcam Regression</a>
+                        <a href="https://github.com/L0g0ff/KompassOS/pull/129" target="_blank" rel="noopener">Cleanup instructions for the old webcam workaround</a>
                         <a href="https://github.com/L0g0ff/KompassOS/pull/120" target="_blank" rel="noopener">OV02C10 Tuning and CPU Processing</a>
                     </div>
                 </div>
